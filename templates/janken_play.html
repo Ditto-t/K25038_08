@@ -3,44 +3,93 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>じゃんけんゲーム - 結果</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='janken.css') }}">
+
+  <title>じゃんけん結果</title>
+
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='janken.css') }}"
+  >
 </head>
+
 <body>
   <main>
-    <h1>ぽん！</h1>
+    <h1>じゃんけん結果</h1>
+
     <section>
-      <figure>
-        {% if hand == "rock" %}
-        <img src="{{ url_for('static', filename='janken_gu.png') }}" alt="Rock" width="150">
-        {% elif hand == "scissor" %}
-        <img src="{{ url_for('static', filename='janken_choki.png') }}" alt="Scissor" width="150">
-        {% elif hand == "paper" %}
-        <img src="{{ url_for('static', filename='janken_pa.png') }}" alt="Paper" width="150">
-        {% else %}
-        <img src="{{ url_for('static', filename='mark_batsu.png') }}" alt="Batsu" width="150">
-        {% endif %}
-        <figcaption>
-          {{ name }}
-        </figcaption>
-      </figure>
-      <figure>
-        {% if cpu == "rock" %}
-        <img src="{{ url_for('static', filename='janken_gu.png') }}" alt="Rock" width="150">
-        {% elif cpu == "scissor" %}
-        <img src="{{ url_for('static', filename='janken_choki.png') }}" alt="Scissor" width="150">
-        {% elif cpu == "paper" %}
-        <img src="{{ url_for('static', filename='janken_pa.png') }}" alt="Paper" width="150">
-        {% else %}
-        <img src="{{ url_for('static', filename='mark_batsu.png') }}" alt="Batsu" width="150">
-        {% endif %}
-        <figcaption>
-          CPU
-        </figcaption>
-      </figure>
+      <h2>あなたの手</h2>
+
+      {% if hand == "rock" %}
+        <img
+          src="{{ url_for('static', filename='janken_gu.png') }}"
+          alt="グー"
+          width="150"
+        >
+
+      {% elif hand == "scissor" %}
+        <img
+          src="{{ url_for('static', filename='janken_choki.png') }}"
+          alt="チョキ"
+          width="150"
+        >
+
+      {% elif hand == "paper" %}
+        <img
+          src="{{ url_for('static', filename='janken_pa.png') }}"
+          alt="パー"
+          width="150"
+        >
+
+      {% else %}
+        <p>手が選択されていません。</p>
+      {% endif %}
     </section>
-    <h2>{{ result_message }}</h2>
-    <button type="button" onclick="window.history.back(); return false;">戻る</button>
+
+    <section>
+      <h2>CPUの手</h2>
+
+      {% if cpu == "rock" %}
+        <img
+          src="{{ url_for('static', filename='janken_gu.png') }}"
+          alt="グー"
+          width="150"
+        >
+
+      {% elif cpu == "scissor" %}
+        <img
+          src="{{ url_for('static', filename='janken_choki.png') }}"
+          alt="チョキ"
+          width="150"
+        >
+
+      {% elif cpu == "paper" %}
+        <img
+          src="{{ url_for('static', filename='janken_pa.png') }}"
+          alt="パー"
+          width="150"
+        >
+      {% endif %}
+    </section>
+
+    <section>
+      {% if is_win %}
+        <h2 class="win_message">{{ result_message }}</h2>
+      {% else %}
+        <h2>{{ result_message }}</h2>
+      {% endif %}
+    </section>
+
+    <p>
+      <a href="{{ url_for('janken') }}">
+        もう一度じゃんけんする
+      </a>
+    </p>
+
+    <p>
+      <a href="{{ url_for('index') }}">
+        トップページに戻る
+      </a>
+    </p>
   </main>
 </body>
 </html>
