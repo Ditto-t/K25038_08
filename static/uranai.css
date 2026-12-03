@@ -1,0 +1,153 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  background-color: #f3edff;
+  color: #333333;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 32px;
+  background-color: #ffffff;
+  border: 2px solid #9d7ad2;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(80, 45, 120, 0.15);
+  text-align: center;
+}
+
+h1 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #6b3fa0;
+}
+
+h2 {
+  color: #d34b8b;
+}
+
+.description {
+  margin-bottom: 28px;
+}
+
+.input_group {
+  margin: 24px 0;
+}
+
+.input_group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #56317d;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="date"] {
+  width: 100%;
+  max-width: 360px;
+  padding: 11px;
+  border: 1px solid #9d7ad2;
+  border-radius: 7px;
+  background-color: #ffffff;
+  font-size: 16px;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus {
+  border-color: #6b3fa0;
+  outline: 2px solid #ded0f3;
+}
+
+button {
+  margin-top: 10px;
+  padding: 11px 36px;
+  border: none;
+  border-radius: 24px;
+  background-color: #6b3fa0;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #4f287f;
+}
+
+.user_information {
+  margin: 20px 0;
+  padding: 16px;
+  background-color: #f7f2ff;
+  border-radius: 10px;
+}
+
+.result_area {
+  margin: 24px 0;
+  padding: 24px;
+  background-color: #fff8fc;
+  border: 2px solid #d6b7ef;
+  border-radius: 12px;
+}
+
+.rank {
+  margin: 12px 0;
+  font-size: 32px;
+}
+
+.result_message {
+  margin-bottom: 0;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.error_area {
+  margin: 24px 0;
+  padding: 24px;
+  background-color: #fff2f3;
+  border: 2px solid #d65b69;
+  border-radius: 12px;
+}
+
+.error_message {
+  color: #bd2738;
+}
+
+.link_area {
+  margin-top: 28px;
+}
+
+a {
+  color: #6b3fa0;
+  font-weight: bold;
+}
+
+a:hover {
+  color: #d34b8b;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  main {
+    margin: 18px auto;
+    padding: 22px 16px;
+  }
+
+  .rank {
+    font-size: 27px;
+  }
+}
