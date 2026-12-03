@@ -9,72 +9,57 @@
   >
 
   <title>占い結果</title>
-
-  <link
-    rel="stylesheet"
-    href="{{ url_for('static', filename='uranai.css') }}"
-  >
 </head>
 
 <body>
-  <main class="uranai_box">
-
+  <main>
     <h1>占い結果</h1>
 
     {% if is_valid %}
 
-      <div class="user_information">
-        <p>
-          名前：
-          <strong>{{ name }}</strong>
-        </p>
+      <p>
+        名前：{{ name }}
+      </p>
 
-        <p>
-          生年月日：
-          <strong>{{ birthday }}</strong>
-        </p>
-      </div>
+      <p>
+        生年月日：{{ birthday }}
+      </p>
 
-      <div class="result_area">
-        <p>今日の運勢は</p>
+      <p>
+        今日の運勢は
+      </p>
 
-        <h2 class="rank">
-          結果 {{ uranai_rank }}
-        </h2>
+      <h2>
+        結果 {{ uranai_rank }}
+      </h2>
 
-        <p class="result_message">
-          {{ result_message }}
-        </p>
-      </div>
+      <p>
+        {{ result_message }}
+      </p>
 
     {% else %}
 
-      <div class="error_area">
-        <h2 class="error_message">
-          {{ result_message }}
-        </h2>
+      <h2>
+        {{ result_message }}
+      </h2>
 
-        <p>
-          名前と生年月日を確認して、もう一度入力してください。
-        </p>
-      </div>
+      <p>
+        名前と生年月日を確認して、もう一度入力してください。
+      </p>
 
     {% endif %}
 
-    <div class="link_area">
-      <p>
-        <a href="{{ url_for('uranai') }}">
-          もう一度占う
-        </a>
-      </p>
+    <p>
+      <a href="{{ url_for('uranai') }}">
+        もう一度占う
+      </a>
+    </p>
 
-      <p>
-        <a href="{{ url_for('index') }}">
-          トップページに戻る
-        </a>
-      </p>
-    </div>
-
+    <p>
+      <a href="{{ url_for('index') }}">
+        トップページに戻る
+      </a>
+    </p>
   </main>
 </body>
 </html>
