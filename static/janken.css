@@ -109,3 +109,8 @@ figure figcaption {
 main h2 {
   text-align: center;
 }
+
+.win_message {
+  color: red;
+  font-weight: bold;
+}
